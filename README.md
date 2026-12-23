@@ -72,7 +72,7 @@ TiDB Cloud Serverless is a free, distributed, MySQL-compatible cloud database th
    ```
    *(Or use the single `DATABASE_URL` string).*
 
-> **Note on TiDB Compatibility:** TiDB Cloud does not support stored procedures or triggers. StayEase's application layer (`model/bookings.js`, `model/properties.js`, `model/reviews.js`, `controllers/authcontroller.js`) automatically detects TiDB and executes transactions, double-booking checks, calendar blocking, revenue analytics, and review rating updates directly in Node.js with 100% feature parity!
+> **Note on TiDB Compatibility:** TiDB Cloud does not support stored procedures or triggers. Rentza's application layer (`model/bookings.js`, `model/properties.js`, `model/reviews.js`, `controllers/authcontroller.js`) automatically detects TiDB and executes transactions, double-booking checks, calendar blocking, revenue analytics, and review rating updates directly in Node.js with 100% feature parity!
 
 ---
 
@@ -95,7 +95,7 @@ If running locally with MySQL Server:
 
 ## 🌐 Hosting Guide
 
-StayEase can be hosted on **Render** (as a persistent Web Service) or on **Vercel** (as a Serverless Express app). Both configurations are pre-configured in this repository.
+Rentza can be hosted on **Render** (as a persistent Web Service) or on **Vercel** (as a Serverless Express app). Both configurations are pre-configured in this repository.
 
 ### Deploying to Render (Recommended for Full MVC Server)
 Render runs the persistent Node.js server, handling file uploads, persistent sessions, and background connections.
@@ -103,13 +103,13 @@ Render runs the persistent Node.js server, handling file uploads, persistent ses
 1. Push this repository to GitHub:
    ```bash
    git add .
-   git commit -m "Prepare StayEase for Render, Vercel, and TiDB"
+   git commit -m "Prepare Rentza for Render, Vercel, and TiDB"
    git push origin main
    ```
 2. Log in to [render.com](https://render.com) and click **New +** -> **Web Service**.
 3. Select your GitHub repository.
 4. Fill in:
-   - **Name**: `stayease-app`
+   - **Name**: `rentza`
    - **Environment**: `Node`
    - **Build Command**: `npm install && npm run build`
    - **Start Command**: `npm start`
@@ -121,7 +121,7 @@ Render runs the persistent Node.js server, handling file uploads, persistent ses
    - `DB_NAME`: `air_bnb`
    - `DB_SSL`: `true`
    - `JWT_SECRET`: Any random 32+ character string
-6. Click **Create Web Service**. Render will build the CSS, launch the server, and give you a live URL (`https://stayease-app.onrender.com`).
+6. Click **Create Web Service**. Render will build the CSS, launch the server, and give you a live URL (`https://rentza.onrender.com`).
 
 *(Alternatively, Render Blueprint `render.yaml` is already included for one-click setup).*
 

@@ -9,7 +9,12 @@
         "includeFiles": [
           "views/**",
           "public/uploads/**",
-          "public/images/**"
+          "public/images/**",
+          "public/favicon.*",
+          "public/rentza-favicon-*.png",
+          "public/apple-touch-icon.png",
+          "public/og-image.png",
+          "public/site.webmanifest"
         ]
       }
     },
@@ -37,7 +42,27 @@
     },
     {
       "src": "/favicon.ico",
-      "dest": "/public/favicon.svg"
+      "dest": "/public/favicon.ico"
+    },
+    {
+      "src": "/rentza-favicon-192.png",
+      "dest": "/public/rentza-favicon-192.png"
+    },
+    {
+      "src": "/rentza-favicon-512.png",
+      "dest": "/public/rentza-favicon-512.png"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "dest": "/public/apple-touch-icon.png"
+    },
+    {
+      "src": "/og-image.png",
+      "dest": "/public/og-image.png"
+    },
+    {
+      "src": "/site.webmanifest",
+      "dest": "/public/site.webmanifest"
     },
     {
       "src": "/(.*)",

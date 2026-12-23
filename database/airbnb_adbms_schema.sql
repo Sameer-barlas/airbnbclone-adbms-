@@ -1,5 +1,5 @@
 -- =============================================================
---  AIRBNB-LIKE SYSTEM — COMPLETE ADBMS DATABASE SCHEMA
+--  RENTZA — COMPLETE ADBMS DATABASE SCHEMA
 --  Compatible with MySQL 8.0+ / MySQL Workbench
 --  Covers: Foreign Keys, Complex JOINs, Views, Stored Procedures,
 --          Triggers, Transactions, Indexing, Aggregate Queries,
