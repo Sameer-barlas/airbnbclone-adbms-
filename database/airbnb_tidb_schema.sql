@@ -1,11 +1,11 @@
 -- =============================================================
---  STAYEASE — TiDB CLOUD / TiDB SERVERLESS DATABASE SCHEMA
+--  RENTZA — TiDB CLOUD / TiDB SERVERLESS DATABASE SCHEMA
 -- =============================================================
 --  Compatible with: TiDB Serverless, TiDB Dedicated, MySQL 8.0+
 --  Note: TiDB does not support Stored Procedures or Triggers.
 --  All business logic (ACID booking transactions, double-booking checks,
 --  availability blocking, revenue reports, age validation, and rating
---  recalculations) is handled natively by the StayEase Node.js application layer.
+--  recalculations) is handled natively by the Rentza Node.js application layer.
 -- =============================================================
 
 CREATE DATABASE IF NOT EXISTS air_bnb;

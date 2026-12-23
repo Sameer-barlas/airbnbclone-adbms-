@@ -1,0 +1,24 @@
+{
+  "name": "Rentza — Curated Stays & Boutique Homes",
+  "short_name": "Rentza",
+  "description": "Discover verified villas, boutique apartments, and curated homes with transparent nightly pricing and trusted local hosts.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0b1224",
+  "theme_color": "#0b1224",
+  "icons": [
+    {
+      "src": "/rentza-favicon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/rentza-favicon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

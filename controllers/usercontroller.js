@@ -32,7 +32,9 @@ exports.gethomes = async (req, res) => {
         if (!req.user) {
             return res.render('store/public-home', {
                 registeredHomes,
-                pageTitle: 'Homes',
+                pageTitle: 'Curated Stays & Boutique Homes',
+                fullPageTitle: 'Rentza — Curated Stays, Villas & Boutique Homes',
+                metaDescription: 'Discover verified villas, boutique apartments, and curated homes on Rentza. Transparent nightly pricing, instant booking, and trusted local hosts.',
                 currentPage: 'home',
                 errorMessage: null
             })
@@ -44,7 +46,8 @@ exports.gethomes = async (req, res) => {
             registeredHomes,
             cities,
             searchInput: getSearchInput(req),
-            pageTitle: 'Homes',
+            pageTitle: 'Explore Stays',
+            metaDescription: 'Browse verified homes, compare nightly rates, and reserve your next stay effortlessly on Rentza.',
             currentPage: 'home',
             errorMessage: null
         })
@@ -53,7 +56,9 @@ exports.gethomes = async (req, res) => {
         if (!req.user) {
             return res.render('store/public-home', {
                 registeredHomes: [],
-                pageTitle: 'Homes',
+                pageTitle: 'Curated Stays & Boutique Homes',
+                fullPageTitle: 'Rentza — Curated Stays, Villas & Boutique Homes',
+                metaDescription: 'Discover verified villas, boutique apartments, and curated homes on Rentza. Transparent nightly pricing, instant booking, and trusted local hosts.',
                 currentPage: 'home',
                 errorMessage: 'Could not load homes. Please check the database schema.'
             })
@@ -155,13 +160,39 @@ exports.gethomedetails = async (req, res) => {
         const [properties] = await Property.findDetail(req.params.id)
         const [reviews] = await Property.fetchReviews(req.params.id)
         const currentHome = properties[0]
+        const hydratedHome = currentHome ? {
+            ...currentHome,
+            imageUrl: propertyImage.getImageUrl(currentHome.property_id)
+        } : null
+        const siteUrl = res.locals.siteUrl || ''
 
         res.render('store/home-details', {
-            pageTitle: 'Home Details',
-            currentHome: currentHome ? {
-                ...currentHome,
-                imageUrl: propertyImage.getImageUrl(currentHome.property_id)
-            } : null,
+            pageTitle: hydratedHome ? `${hydratedHome.title} in ${hydratedHome.city_name}` : 'Stay Not Found',
+            metaDescription: hydratedHome
+                ? `Stay at ${hydratedHome.title} in ${hydratedHome.city_name}, ${hydratedHome.country} from PKR ${hydratedHome.price_per_night}/night. Rated ${hydratedHome.avg_rating || 'New'} with up to ${hydratedHome.max_guests} guests on Rentza.`
+                : 'Explore verified stays and boutique homes on Rentza.',
+            metaRobots: hydratedHome ? 'index, follow' : 'noindex, follow',
+            ogType: hydratedHome ? 'article' : 'website',
+            ogImage: hydratedHome && hydratedHome.imageUrl
+                ? `${siteUrl}${hydratedHome.imageUrl}`
+                : undefined,
+            structuredData: hydratedHome && siteUrl ? [
+                {
+                    '@context': 'https://schema.org',
+                    '@type': 'LodgingBusiness',
+                    name: hydratedHome.title,
+                    description: `Book ${hydratedHome.title} in ${hydratedHome.city_name}, ${hydratedHome.country} on Rentza.`,
+                    url: `${siteUrl}/homedetails/${hydratedHome.property_id}`,
+                    image: hydratedHome.imageUrl ? `${siteUrl}${hydratedHome.imageUrl}` : `${siteUrl}/og-image.png`,
+                    priceRange: `PKR ${hydratedHome.price_per_night} / night`,
+                    address: {
+                        '@type': 'PostalAddress',
+                        addressLocality: hydratedHome.city_name,
+                        addressCountry: hydratedHome.country
+                    }
+                }
+            ] : undefined,
+            currentHome: hydratedHome,
             reviews,
             currentPage: 'homeDetails',
             message: req.query.message || null

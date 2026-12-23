@@ -1,47 +1,60 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 132 132" width="100%" height="100%" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none">
   <defs>
-    <linearGradient id="markGrad_light_mark" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#f43f5e" />
-      <stop offset="100%" stop-color="#e11d48" />
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1224" />
+      <stop offset="55%" stop-color="#111a2e" />
+      <stop offset="100%" stop-color="#1c1528" />
+    </linearGradient>
+    <radialGradient id="roseGlow" cx="22%" cy="84%" r="60%">
+      <stop offset="0%" stop-color="#f43f5e" stop-opacity="0.30" />
+      <stop offset="100%" stop-color="#f43f5e" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="skyGlow" cx="80%" cy="14%" r="48%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="rzWave" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#e11d48" />
+      <stop offset="55%" stop-color="#f43f5e" />
+      <stop offset="100%" stop-color="#fb7185" />
     </linearGradient>
   </defs>
-  <g transform="translate(6, 6)">
-    <!-- Chimney -->
-    <path d="M72 16 H84 V36 H72 Z" fill="#0f172a" />
-
-    <!-- Main House Outer Shell forming 'R' -->
-    <path d="M56 12
-             L16 46
-             V82
-             C16 82 22 78 28 78
-             V52
-             L56 28
-             L84 52
-             C92 59 96 66 96 76
-             C96 85 88 92 78 93
-             H68
-             L98 120
-             H116
-             L86 91
-             C99 87 110 78 110 65
-             C110 49 97 34 84 27
-             L56 12 Z" fill="#0f172a" />
-
-    <!-- 4 Window Panes -->
-    <rect x="42" y="46" width="11" height="11" rx="2" fill="#0f172a" />
-    <rect x="58" y="46" width="11" height="11" rx="2" fill="#0f172a" />
-    <rect x="42" y="62" width="11" height="11" rx="2" fill="#0f172a" />
-    <rect x="58" y="62" width="11" height="11" rx="2" fill="#0f172a" />
-
-    <!-- Waves -->
-    <path d="M16 84
-             C28 80 44 71 58 71
-             C68 71 74 77 72 87
-             C69 98 52 108 32 106
-             C22 104 18 97 16 84 Z" fill="url(#markGrad_light_mark)" />
-    <path d="M16 84
-             C30 79 46 72 58 75
-             C48 85 34 96 16 97
-             Z" fill="#fb7185" opacity="0.85" />
+  <rect width="512" height="512" rx="118" fill="url(#bgGrad)" />
+  <rect width="512" height="512" rx="118" fill="url(#roseGlow)" />
+  <rect width="512" height="512" rx="118" fill="url(#skyGlow)" />
+  <g transform="translate(56, 58) scale(0.76)">
+    <!-- House roof + chimney + right 'R' leg -->
+    <path d="M 104 342
+             L 104 202
+             L 248 92
+             L 304 135
+             L 304 106
+             L 346 106
+             L 346 167
+             L 372 187
+             C 405 213 418 242 418 274
+             C 418 318 392 350 350 361
+             L 422 428
+             L 360 428
+             L 288 358
+             C 298 345 315 335 336 332
+             C 362 328 374 307 374 276
+             C 374 252 363 232 340 214
+             L 248 144
+             L 146 222
+             L 146 312
+             C 130 321 116 331 104 342 Z" fill="#ffffff" />
+    <!-- Crisp 2x2 window panes -->
+    <rect x="206" y="218" width="36" height="36" rx="7" fill="#ffffff" />
+    <rect x="254" y="218" width="36" height="36" rx="7" fill="#ffffff" />
+    <rect x="206" y="266" width="36" height="36" rx="7" fill="#ffffff" />
+    <rect x="254" y="266" width="36" height="36" rx="7" fill="#ffffff" />
+    <!-- Sleek sweeping rose-coral pathway swoosh -->
+    <path d="M 104 388
+             C 150 330 226 308 294 316
+             C 256 326 238 352 246 378
+             C 253 402 276 418 308 428
+             C 252 424 198 402 152 406
+             C 134 408 118 414 104 422 Z" fill="url(#rzWave)" />
   </g>
 </svg>

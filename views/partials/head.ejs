@@ -1,13 +1,95 @@
+<%
+  const defaultTitle = 'Rentza — Curated Stays, Villas & Boutique Homes';
+  const defaultDescription = 'Discover verified villas, boutique apartments, and curated homes on Rentza. Transparent nightly pricing, instant booking, and trusted local hosts.';
+  const resolvedTitle = typeof fullPageTitle !== 'undefined' && fullPageTitle
+    ? fullPageTitle
+    : (typeof pageTitle !== 'undefined' && pageTitle ? `${pageTitle} | Rentza` : defaultTitle);
+  const resolvedDescription = typeof metaDescription !== 'undefined' && metaDescription
+    ? metaDescription
+    : defaultDescription;
+  const resolvedRobots = typeof metaRobots !== 'undefined' && metaRobots
+    ? metaRobots
+    : 'index, follow, max-image-preview:large, max-snippet:-1';
+  const resolvedSiteUrl = (typeof siteUrl !== 'undefined' && siteUrl) ? siteUrl : '';
+  const resolvedCanonical = (typeof canonicalUrl !== 'undefined' && canonicalUrl) ? canonicalUrl : resolvedSiteUrl;
+  const resolvedOgType = (typeof ogType !== 'undefined' && ogType) ? ogType : 'website';
+  const resolvedOgImage = (typeof ogImage !== 'undefined' && ogImage)
+    ? ogImage
+    : (resolvedSiteUrl ? `${resolvedSiteUrl}/og-image.png` : '/og-image.png');
+  const resolvedSchema = (typeof structuredData !== 'undefined' && structuredData)
+    ? structuredData
+    : (resolvedSiteUrl ? [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'WebSite',
+          name: 'Rentza',
+          alternateName: ['Rentza Stays', 'Rentza Homes'],
+          url: resolvedSiteUrl,
+          description: defaultDescription
+        },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'Organization',
+          name: 'Rentza',
+          url: resolvedSiteUrl,
+          logo: `${resolvedSiteUrl}/rentza-favicon-512.png`,
+          image: `${resolvedSiteUrl}/og-image.png`
+        }
+      ] : []);
+%>
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="google-site-verification" content="mUPEbQY6w7ljDegDbYfhbYNTKackrRu8jg2yM6gL8zU" />
-    <title><%=pageTitle%> | Rentza</title>
+
+    <title><%= resolvedTitle %></title>
+    <meta name="description" content="<%= resolvedDescription %>">
+    <meta name="robots" content="<%= resolvedRobots %>">
+    <meta name="application-name" content="Rentza">
+    <meta name="apple-mobile-web-app-title" content="Rentza">
+    <meta name="theme-color" content="#0b1224">
+
+    <% if (resolvedCanonical) { %>
+        <link rel="canonical" href="<%= resolvedCanonical %>">
+    <% } %>
+
+    <!-- Open Graph / Social Preview -->
+    <meta property="og:site_name" content="Rentza">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:type" content="<%= resolvedOgType %>">
+    <meta property="og:title" content="<%= resolvedTitle %>">
+    <meta property="og:description" content="<%= resolvedDescription %>">
+    <% if (resolvedCanonical) { %>
+        <meta property="og:url" content="<%= resolvedCanonical %>">
+    <% } %>
+    <meta property="og:image" content="<%= resolvedOgImage %>">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Rentza — Curated Stays, Villas & Boutique Homes">
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="<%= resolvedTitle %>">
+    <meta name="twitter:description" content="<%= resolvedDescription %>">
+    <meta name="twitter:image" content="<%= resolvedOgImage %>">
+    <meta name="twitter:image:alt" content="Rentza — Curated Stays, Villas & Boutique Homes">
+
+    <!-- Favicons & App Icons -->
     <link rel="icon" type="image/png" sizes="192x192" href="/rentza-favicon-192.png">
-    <link rel="shortcut icon" href="/rentza-favicon-192.png">
-    <link rel="apple-touch-icon" href="/rentza-favicon-192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="/rentza-favicon-512.png">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="shortcut icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+
+    <!-- Structured Data (Google Site Name & Rich Results) -->
+    <% if (Array.isArray(resolvedSchema) && resolvedSchema.length > 0) { %>
+        <script type="application/ld+json"><%- JSON.stringify(resolvedSchema).replace(/</g, '\\u003c') %></script>
+    <% } %>
+
     <link href="/output.css" rel="stylesheet">
     <script>
         document.addEventListener('DOMContentLoaded', () => {

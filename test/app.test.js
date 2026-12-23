@@ -4,7 +4,7 @@ const jwt = require('jsonwebtoken');
 const path = require('path');
 const fs = require('fs');
 
-test('StayEase Test Suite', async (t) => {
+test('Rentza Test Suite', async (t) => {
   await t.test('1. Environment & App Initialization', () => {
     const app = require('../app');
     assert.ok(app, 'Express app should be exported');
@@ -41,7 +41,7 @@ test('StayEase Test Suite', async (t) => {
   });
 
   await t.test('3. Authentication: JWT and Middleware', async () => {
-    const secret = process.env.JWT_SECRET || 'stayease-dev-secret-change-me';
+    const secret = process.env.JWT_SECRET || 'rentza-dev-secret-change-me';
     const payload = { user_id: 123, role: 'host', full_name: 'Test Host' };
     const token = jwt.sign(payload, secret, { expiresIn: '1h' });
 
@@ -143,7 +143,13 @@ test('StayEase Test Suite', async (t) => {
       const homeRes = await fetchNoKeepAlive(`${baseUrl}/`);
       assert.strictEqual(homeRes.status, 200);
       const homeHtml = await homeRes.text();
-      assert.ok(homeHtml.includes('Rentza') || homeHtml.includes('StayEase'), 'Home HTML should mention Rentza');
+      assert.ok(homeHtml.includes('Rentza'), 'Home HTML should mention Rentza');
+      assert.ok(!/stayease/i.test(homeHtml), 'Home HTML must not mention StayEase');
+      assert.ok(!/airbnb/i.test(homeHtml), 'Home HTML must not mention Airbnb');
+      assert.ok(homeHtml.includes('<title>Rentza — Curated Stays, Villas &amp; Boutique Homes</title>'), 'Home title should be premium Rentza title');
+      assert.ok(homeHtml.includes('property="og:site_name" content="Rentza"'), 'OG site_name must be Rentza');
+      assert.ok(homeHtml.includes('name="description"'), 'Meta description must be present');
+      assert.ok(homeHtml.includes('application/ld+json'), 'JSON-LD structured data must be present');
       assert.ok(homeHtml.includes('Skyline Loft Lahore'), 'Rendered property should appear on page');
 
       // 2. GET /login
@@ -187,6 +193,34 @@ test('StayEase Test Suite', async (t) => {
       const imgRes = await fetchNoKeepAlive(`${baseUrl}/uploads/properties/property-1.png`);
       assert.strictEqual(imgRes.status, 200);
       assert.strictEqual(imgRes.headers.get('content-type'), 'image/png');
+
+      // 10. SEO & brand icon routes
+      const robotsRes = await fetchNoKeepAlive(`${baseUrl}/robots.txt`);
+      assert.strictEqual(robotsRes.status, 200);
+      const robotsText = await robotsRes.text();
+      assert.ok(robotsText.includes('Sitemap:'), 'robots.txt should advertise sitemap URL');
+
+      const sitemapRes = await fetchNoKeepAlive(`${baseUrl}/sitemap.xml`);
+      assert.strictEqual(sitemapRes.status, 200);
+      const sitemapXml = await sitemapRes.text();
+      assert.ok(sitemapXml.includes('<urlset'), 'sitemap.xml should be valid urlset');
+      assert.ok(sitemapXml.includes('/homedetails/1'), 'sitemap.xml should include active home URLs');
+
+      const favicon192Res = await fetchNoKeepAlive(`${baseUrl}/rentza-favicon-192.png`);
+      assert.strictEqual(favicon192Res.status, 200);
+      assert.strictEqual(favicon192Res.headers.get('content-type'), 'image/png');
+
+      const faviconIcoRes = await fetchNoKeepAlive(`${baseUrl}/favicon.ico`);
+      assert.strictEqual(faviconIcoRes.status, 200);
+
+      const ogImgRes = await fetchNoKeepAlive(`${baseUrl}/og-image.png`);
+      assert.strictEqual(ogImgRes.status, 200);
+      assert.strictEqual(ogImgRes.headers.get('content-type'), 'image/png');
+
+      const manifestRes = await fetchNoKeepAlive(`${baseUrl}/site.webmanifest`);
+      assert.strictEqual(manifestRes.status, 200);
+      const manifestJson = await manifestRes.json();
+      assert.strictEqual(manifestJson.short_name, 'Rentza');
     } finally {
       Property.fetchListings = originalFetch;
       if (typeof server.closeAllConnections === 'function') {

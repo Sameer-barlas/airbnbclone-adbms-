@@ -48,7 +48,7 @@ INSERT IGNORE INTO amenities (name) VALUES
 SET @sameer_hash = '$2b$10$ERvXmyWlz0AR5a4ZXygg.eMYHtWVVr9AdjTilkakxG/lQRvfmtCaq';
 
 INSERT INTO users (full_name, email, password_hash, phone, role, date_of_birth, is_active) VALUES
-('StayEase Admin', 'fakebarlas1@gmail.com', @sameer_hash, '0300-0000001', 'admin', '1998-01-01', 1),
+('Rentza Admin', 'fakebarlas1@gmail.com', @sameer_hash, '0300-0000001', 'admin', '1998-01-01', 1),
 ('Barlas Host One', 'fakebarlas2@gmail.com', @sameer_hash, '0300-0000002', 'host', '1997-03-03', 1),
 ('Barlas Guest One', 'fakebarlas3@gmail.com', @sameer_hash, '0300-0000003', 'guest', '2000-02-02', 1),
 ('Barlas Host Two', 'fakebarlas4@gmail.com', @sameer_hash, '0300-0000004', 'host', '1996-05-05', 1),
